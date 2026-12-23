@@ -31,7 +31,7 @@ const PROJECTS = [
     desc: 'Finds the shortest route between campus buildings using a graph and breadth-first search. Pick a start and destination to see step-by-step directions.',
     preview: 'images/campus-nav.png',
     demo: 'projects-apps/campus-navigation/index.html',
-    repo: 'https://github.com/your-username/campus-navigation'
+    repo: 'https://github.com/LNMayol/My_Portfolio_WebSys/tree/main/projects-apps/campus-navigation'
   },
   {
     id: 'cashier-app',
@@ -41,7 +41,7 @@ const PROJECTS = [
     desc: 'A point-of-sale web app for small stores. Add items to a cart, compute totals, enter cash, and get change with a printable receipt view.',
     preview: 'images/cashier-app.png',
     demo: 'projects-apps/cashier-app/index.html',
-    repo: 'https://github.com/your-username/store-cashier'
+    repo: 'https://github.com/LNMayol/My_Portfolio_WebSys/tree/main/projects-apps/cashier-app'
   },
   {
     id: 'smart-inventory',
@@ -51,7 +51,7 @@ const PROJECTS = [
     desc: 'Tracks stock for small stores — add products, update quantities, search, and get low-stock alerts. Data persists in localStorage.',
     preview: 'images/smart-inventory.png',
     demo: 'projects-apps/smart-inventory/index.html',
-    repo: 'https://github.com/your-username/smart-inventory'
+    repo: 'https://github.com/LNMayol/My_Portfolio_WebSys/tree/main/projects-apps/smart-inventory'
   },
   {
     id: 'enrollment-system',
@@ -61,7 +61,7 @@ const PROJECTS = [
     desc: 'A browser enrollment tool: add students, enroll them in courses, view records, and remove enrollments. Saves data in localStorage.',
     preview: 'images/enrollment-system.png',
     demo: 'projects-apps/enrollment-system/index.html',
-    repo: 'https://github.com/your-username/enrollment-system'
+    repo: 'https://github.com/LNMayol/My_Portfolio_WebSys/tree/main/projects-apps/enrollment-system'
   }
 ];
 
