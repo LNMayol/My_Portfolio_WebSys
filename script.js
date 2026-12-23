@@ -19,7 +19,7 @@ const PROJECTS = [
     fruit: '🍎',
     tags: ['Java', 'Swing', 'Tree', 'Hash Table', 'Graph'],
     desc: 'A Java desktop library management system with book categories, ISBN lookup, recommendations, and graph traversal.',
-    preview: null,
+    preview: 'images/book-manager.png',
     demo: 'projects-apps/book-manager/index.html',
     repo: 'projects-apps/book-manager/BookManager.java'
   },
