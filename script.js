@@ -49,7 +49,7 @@ const PROJECTS = [
     fruit: '🍐',
     tags: ['HTML', 'CSS', 'JavaScript', 'localStorage'],
     desc: 'Tracks stock for small stores — add products, update quantities, search, and get low-stock alerts. Data persists in localStorage.',
-    preview: 'images/smart-inventory.png',
+    preview: 'images/inventory-system.png',
     demo: 'projects-apps/inventory-system/index.html',
     repo: 'https://github.com/LNMayol/My_Portfolio_WebSys/tree/main/projects-apps/smart-inventory'
   },
