@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Smart Inventory</title>
+<style>
+  body{font-family:system-ui,sans-serif;max-width:820px;margin:24px auto;padding:0 16px;background:#f4ecd8;color:#1f1a14}
+  h1{font-size:22px}
+  .row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+  input,button{padding:8px;border:2px solid #6b4226;border-radius:8px}
+  input{flex:1;min-width:120px}
+  button{background:#8fbf6a;font-weight:700;cursor:pointer}
+  table{width:100%;border-collapse:collapse;background:#fff7e6;border-radius:10px;overflow:hidden}
+  th,td{padding:8px;border-bottom:1px solid #d8c7a4;text-align:left}
+  .low{color:#d9534f;font-weight:700}
+</style>
+</head>
+<body>
+<h1>📦 Smart Inventory System</h1>
+<div class="row">
+  <input id="name" placeholder="Product name">
+  <input id="stock" type="number" placeholder="Stock" min="0">
+  <input id="threshold" type="number" placeholder="Low-stock threshold" min="0" value="5">
+  <button onclick="addProduct()">Add / Update</button>
+</div>
+<div class="row">
+  <input id="search" placeholder="Search products..." oninput="render()">
+</div>
+<table>
+  <thead><tr><th>Product</th><th>Stock</th><th>Threshold</th><th>Status</th><th></th></tr></thead>
+  <tbody id="rows"></tbody>
+</table>
+
+<script>
+let items = JSON.parse(localStorage.getItem('inventory') || '[]');
+function save(){ localStorage.setItem('inventory', JSON.stringify(items)); }
+function addProduct(){
+  const name = document.getElementById('name').value.trim();
+  const stock = parseInt(document.getElementById('stock').value);
+  const th = parseInt(document.getElementById('threshold').value);
+  if(!name || !(stock >= 0) || !(th >= 0)) return alert('Fill fields correctly');
+  const existing = items.find(i => i.name.toLowerCase() === name.toLowerCase());
+  if(existing){ existing.stock = stock; existing.threshold = th; }
+  else items.push({id:Date.now(), name, stock, threshold:th});
+  document.getElementById('name').value='';
+  document.getElementById('stock').value='';
+  save(); render();
+}
+function removeItem(id){ items = items.filter(i => i.id !== id); save(); render(); }
+function render(){
+  const q = (document.getElementById('search').value || '').toLowerCase();
+  const rows = items.filter(i => i.name.toLowerCase().includes(q));
+  document.getElementById('rows').innerHTML = rows.length
+    ? rows.map(i => {
+        const low = i.stock <= i.threshold;
+        return `<tr>
+          <td>${i.name}</td>
+          <td>${i.stock}</td>
+          <td>${i.threshold}</td>
+          <td class="${low ? 'low' : ''}">${low ? 'LOW STOCK' : 'OK'}</td>
+          <td><button onclick="removeItem(${i.id})">✕</button></td>
+        </tr>`;
+      }).join('')
+    : `<tr><td colspan="5" style="color:#6b5a45;font-style:italic">No products yet.</td></tr>`;
+}
+render();
+</script>
+</body>
+</html>

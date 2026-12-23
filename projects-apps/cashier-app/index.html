@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Store Cashier</title>
+<style>
+  body{font-family:system-ui,sans-serif;max-width:820px;margin:24px auto;padding:0 16px;background:#f4ecd8;color:#1f1a14}
+  h1{font-size:22px}
+  .layout{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:640px){.layout{grid-template-columns:1fr}}
+  .panel{background:#fff7e6;border:2px solid #6b4226;border-radius:10px;padding:14px}
+  input,button{padding:8px;border:2px solid #6b4226;border-radius:8px;margin:4px 0}
+  button{background:#f2c14e;font-weight:700;cursor:pointer}
+  button.pay{background:#8fbf6a}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  td,th{padding:6px;border-bottom:1px solid #d8c7a4;text-align:left}
+  .total{font-size:18px;font-weight:700;margin-top:10px}
+  #receipt{background:#1f1a14;color:#f4ecd8;font-family:monospace;padding:12px;border-radius:8px;white-space:pre;margin-top:10px}
+</style>
+</head>
+<body>
+<h1>🧾 Store Cashier App</h1>
+<div class="layout">
+  <div class="panel">
+    <h3>Add Item</h3>
+    <input id="name" placeholder="Item name"><br>
+    <input id="price" type="number" placeholder="Price" min="0" step="0.01"><br>
+    <input id="qty" type="number" placeholder="Qty" min="1" value="1"><br>
+    <button onclick="addItem()">Add to Cart</button>
+    <h3>Cart</h3>
+    <table id="cart"><tr><th>Item</th><th>Qty</th><th>Total</th><th></th></tr></table>
+    <div class="total" id="total">Total: ₱0.00</div>
+  </div>
+  <div class="panel">
+    <h3>Payment</h3>
+    <input id="cash" type="number" placeholder="Cash received" min="0" step="0.01"><br>
+    <button class="pay" onclick="pay()">Compute Change</button>
+    <div id="receipt"></div>
+  </div>
+</div>
+
+<script>
+let cart = [];
+const fmt = n => '₱' + n.toFixed(2);
+
+function addItem(){
+  const name = document.getElementById('name').value.trim();
+  const price = parseFloat(document.getElementById('price').value);
+  const qty = parseInt(document.getElementById('qty').value);
+  if(!name || !(price >= 0) || !(qty > 0)) return alert('Fill all fields correctly');
+  cart.push({name, price, qty});
+  document.getElementById('name').value='';
+  document.getElementById('price').value='';
+  document.getElementById('qty').value='1';
+  render();
+}
+function removeItem(i){ cart.splice(i,1); render(); }
+function total(){ return cart.reduce((s,c) => s + c.price * c.qty, 0); }
+function render(){
+  const tbody = document.getElementById('cart');
+  tbody.innerHTML = `<tr><th>Item</th><th>Qty</th><th>Total</th><th></th></tr>` +
+    cart.map((c,i) => `<tr><td>${c.name}</td><td>${c.qty}</td>
+      <td>${fmt(c.price * c.qty)}</td>
+      <td><button onclick="removeItem(${i})">✕</button></td></tr>`).join('');
+  document.getElementById('total').textContent = 'Total: ' + fmt(total());
+}
+function pay(){
+  const cash = parseFloat(document.getElementById('cash').value);
+  const t = total();
+  if(!(cash >= t)) return alert('Cash is not enough');
+  const change = cash - t;
+  const lines = cart.map(c => `${c.name} x${c.qty}  ${fmt(c.price * c.qty)}`);
+  document.getElementById('receipt').textContent =
+    `--- RECEIPT ---\n${lines.join('\n')}\n\nTOTAL: ${fmt(t)}\nCASH:  ${fmt(cash)}\nCHANGE: ${fmt(change)}\nThank you!`;
+}
+</script>
+</body>
+</html>

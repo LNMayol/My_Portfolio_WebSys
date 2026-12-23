@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Campus Navigation</title>
+<style>
+  body{font-family:system-ui,sans-serif;max-width:720px;margin:24px auto;padding:0 16px;background:#f4ecd8;color:#1f1a14}
+  h1{font-size:22px}
+  .row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+  select,button{padding:8px;border:2px solid #6b4226;border-radius:8px}
+  button{background:#8fbf6a;cursor:pointer;font-weight:700}
+  #result{background:#fff7e6;border:2px solid #6b4226;border-radius:10px;padding:14px;margin-top:14px;min-height:48px}
+  .map{font-family:monospace;background:#fff7e6;border:2px dashed #6b4226;border-radius:10px;padding:14px;white-space:pre;font-size:14px}
+</style>
+</head>
+<body>
+<h1>🧭 Campus Navigation System</h1>
+<div class="map">     [Gym] --- [Dorm]
+       |         |
+   [Main Bldg] --- [Canteen]
+       |              |
+  [Library] ---------- [Gate]</div>
+
+<div class="row">
+  <select id="start"></select>
+  <select id="end"></select>
+  <button onclick="navigate()">Find Path</button>
+</div>
+<div id="result">Choose a start and destination.</div>
+
+<script>
+const graph = {
+  'Gate': ['Library'],
+  'Library': ['Gate','Canteen','Main Building'],
+  'Canteen': ['Library','Gym','Gate'],
+  'Main Building': ['Library','Gym'],
+  'Gym': ['Main Building','Canteen','Dorm'],
+  'Dorm': ['Gym']
+};
+const nodes = Object.keys(graph);
+
+function fillSelects(){
+  const s = document.getElementById('start');
+  const e = document.getElementById('end');
+  nodes.forEach(n => {
+    s.innerHTML += `<option>${n}</option>`;
+    e.innerHTML += `<option>${n}</option>`;
+  });
+  e.selectedIndex = nodes.length - 1;
+}
+function bfs(start, end){
+  const q = [start], prev = {}, visited = new Set([start]);
+  while(q.length){
+    const cur = q.shift();
+    if(cur === end) break;
+    for(const nxt of graph[cur] || []){
+      if(!visited.has(nxt)){ visited.add(nxt); prev[nxt]=cur; q.push(nxt); }
+    }
+  }
+  const path = [];
+  for(let at = end; at; at = prev[at]) path.unshift(at);
+  return path[0] === start ? path : null;
+}
+function navigate(){
+  const s = document.getElementById('start').value;
+  const e = document.getElementById('end').value;
+  const res = document.getElementById('result');
+  if(s === e){ res.textContent = 'You are already there!'; return; }
+  const path = bfs(s, e);
+  res.innerHTML = path
+    ? `<b>Shortest route:</b><br>${path.join(' → ')}<br><small>${path.length - 1} stop(s)</small>`
+    : 'No path found.';
+}
+fillSelects();
+</script>
+</body>
+</html>
